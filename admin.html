@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sonora Admin</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="login" id="login">
+  <form class="box glass" id="form">
+    <div class="logo big"><svg class="i f" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <h1>Admin</h1>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password" autofocus required>
+    <button class="btn" type="submit">Sign in</button>
+    <p id="err" class="err"></p>
+  </form>
+</div>
+
+<div class="dash" id="dash" hidden>
+  <header class="dh">
+    <h1>Live Analytics <span class="live"><i></i>Live</span></h1>
+    <button class="btn g" id="logout">Sign out</button>
+  </header>
+  <section class="cards" id="cards"></section>
+  <section class="panel glass">
+    <h2>Last 24 hours</h2>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Plays</span><span><i style="background:#5ac8fa"></i>Downloads</span><span><i style="background:#a78bfa"></i>New sessions</span></div>
+    <div id="chart" class="chart"></div>
+  </section>
+  <div class="two">
+    <section class="panel glass"><h2>Most played</h2><div id="topPlayed"></div></section>
+    <section class="panel glass"><h2>Most downloaded</h2><div id="topDl"></div></section>
+  </div>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>

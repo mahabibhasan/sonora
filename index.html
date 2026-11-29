@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>Sonora</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 18l9-6-9-6v12zM16 6h3v12h-3z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 18l-9-6 9-6v12zM5 6h3v12H5z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.4-9.5 9-9.5 9z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15.5 5.5l4 14"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <aside class="side glass">
+    <a class="brand" href="#/home"><span class="logo"><svg class="i f"><use href="#i-play"/></svg></span>Sonora</a>
+    <nav class="nav">
+      <a href="#/home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Listen Now</a>
+      <a href="#/browse" data-nav="browse"><svg class="i"><use href="#i-grid"/></svg>Browse</a>
+      <a href="#/library" data-nav="library"><svg class="i"><use href="#i-library"/></svg>Library</a>
+    </nav>
+    <div class="side-h">Playlists</div>
+    <div id="plist" class="plist"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="top">
+      <label class="search glass"><svg class="i"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search songs, artists, albums" autocomplete="off" enterkeyhint="search"></label>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<footer class="player glass" id="player" hidden>
+  <div class="mini"><i id="miniBar"></i></div>
+  <div class="pl-left" id="plOpen">
+    <img id="pArt" alt="">
+    <div class="pm"><b id="pTitle"></b><span id="pArtist"></span></div>
+  </div>
+  <div class="pl-mid">
+    <div class="ctrl">
+      <button class="ib sm hide-m" data-c="shuffle" title="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
+      <button class="ib hide-m" data-c="prev" title="Previous"><svg class="i f"><use href="#i-prev"/></svg></button>
+      <button class="ib play" data-c="play" title="Play/Pause"><svg class="i f"><use href="#i-play"/></svg></button>
+      <button class="ib" data-c="next" title="Next"><svg class="i f"><use href="#i-next"/></svg></button>
+      <button class="ib sm hide-m" data-c="repeat" title="Repeat"><svg class="i"><use href="#i-repeat"/></svg></button>
+    </div>
+    <div class="pl-seek hide-m"><span id="pCur">0:00</span><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="pDur">0:00</span></div>
+  </div>
+  <div class="pl-right hide-m">
+    <button class="ib" data-c="like" title="Like"><svg class="i"><use href="#i-heart"/></svg></button>
+    <button class="ib" data-c="download" title="Download"><svg class="i"><use href="#i-download"/></svg></button>
+    <button class="ib" data-c="lyrics" title="Lyrics"><svg class="i"><use href="#i-lyrics"/></svg></button>
+    <button class="ib" data-c="queue" title="Up Next"><svg class="i"><use href="#i-queue"/></svg></button>
+    <svg class="i vol-i"><use href="#i-volume"/></svg><input class="vol" type="range" min="0" max="100" value="90" aria-label="Volume">
+  </div>
+</footer>
+
+<section class="np" id="np" aria-hidden="true">
+  <div class="np-bg" id="npBg"></div>
+  <button class="ib np-close" id="npClose" title="Close"><svg class="i"><use href="#i-down"/></svg></button>
+  <div class="np-grid">
+    <div class="np-left">
+      <img id="nArt" class="np-art" alt="">
+      <div class="np-info"><div class="np-t"><b id="nTitle"></b><span id="nArtist"></span></div>
+        <button class="ib" data-c="like"><svg class="i"><use href="#i-heart"/></svg></button>
+        <button class="ib" data-c="download"><svg class="i"><use href="#i-download"/></svg></button></div>
+      <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <div class="times"><span id="nCur">0:00</span><span id="nDur">0:00</span></div>
+      <div class="ctrl big">
+        <button class="ib sm" data-c="shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
+        <button class="ib" data-c="prev"><svg class="i f"><use href="#i-prev"/></svg></button>
+        <button class="ib play" data-c="play"><svg class="i f"><use href="#i-play"/></svg></button>
+        <button class="ib" data-c="next"><svg class="i f"><use href="#i-next"/></svg></button>
+        <button class="ib sm" data-c="repeat"><svg class="i"><use href="#i-repeat"/></svg></button>
+      </div>
+      <div class="np-vol"><svg class="i"><use href="#i-volume"/></svg><input class="vol" type="range" min="0" max="100" value="90" aria-label="Volume"></div>
+    </div>
+    <div class="np-right">
+      <div class="tabs"><button data-tab="lyrics" class="on">Lyrics</button><button data-tab="queue">Up Next</button></div>
+      <div id="lyrics" class="lyrics"></div>
+      <div id="queue" class="queue" hidden></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar glass">
+  <a href="#/home" data-nav="home"><svg class="i"><use href="#i-home"/></svg><span>Listen</span></a>
+  <a href="#/browse" data-nav="browse"><svg class="i"><use href="#i-grid"/></svg><span>Browse</span></a>
+  <a href="#/library" data-nav="library"><svg class="i"><use href="#i-library"/></svg><span>Library</span></a>
+  <a href="#/search/" data-nav="search"><svg class="i"><use href="#i-search"/></svg><span>Search</span></a>
+</nav>
+
+<div id="toast" class="toast glass" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
