@@ -1,0 +1,11 @@
+{
+  "name": "sonora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sonora — a liquid-glass music streaming platform with live analytics",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node tools/gen-demo.js"
+  },
+  "engines": { "node": ">=18" }
+}
